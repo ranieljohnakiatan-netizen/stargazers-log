@@ -49,22 +49,25 @@ function renderEvents(events) {
     title.textContent = event.name || 'Unnamed repository';
     item.append(title);
 
-    const description = document.createElement('p');
-    description.textContent = event.description || 'No description provided.';
-    item.append(description);
+    if (event.description) {
+      const description = document.createElement('p');
+      description.textContent = event.description;
+      item.append(description);
+    }
 
     const meta = document.createElement('p');
     meta.className = 'repo-meta';
-    const dateText = event.starred || 'Unknown';
     meta.textContent = 'Starred: ';
 
     const time = document.createElement('time');
     if (event.starred) {
       time.dateTime = event.starred;
+      time.textContent = event.starred;
+    } else {
+      time.textContent = 'Unknown';
     }
-    time.textContent = dateText;
-    meta.append(time);
 
+    meta.append(time);
     item.append(meta);
     container.append(item);
   });
