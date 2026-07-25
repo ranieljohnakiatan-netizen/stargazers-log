@@ -1,6 +1,16 @@
 const container = document.getElementById('starred-repositories');
+const statusRegion = document.getElementById('starred-status');
 
 async function loadEvents() {
+  if (!container) {
+    console.error('Starred repositories container not found.');
+    return;
+  }
+
+  if (!statusRegion) {
+    console.error('Status region not found.');
+  }
+
   try {
     const response = await fetch('events.json');
     if (!response.ok) {
@@ -11,27 +21,69 @@ async function loadEvents() {
     const events = Array.isArray(data) ? data : data.events || [];
     renderEvents(events);
   } catch (error) {
-    container.innerHTML = `<li class="repo-item">${error.message}</li>`;
+    renderError(error.message);
   }
 }
 
 function renderEvents(events) {
+  container.replaceChildren();
+  if (statusRegion) {
+    statusRegion.textContent = '';
+  }
+
   if (!events.length) {
-    container.innerHTML = '<li class="repo-item">No starred repositories yet.</li>';
+    renderMessage('No starred repositories yet.');
+    const emptyItem = document.createElement('li');
+    emptyItem.className = 'repo-item';
+    emptyItem.textContent = 'No starred repositories yet.';
+    container.append(emptyItem);
     return;
   }
 
-  container.innerHTML = events
-    .map(
-      (event) => `
-        <li class="repo-item">
-          <span class="repo-name">${event.name}</span>
-          <div>${event.description || 'No description provided.'}</div>
-          <div class="repo-meta">Starred: ${event.starred || 'Unknown'}</div>
-        </li>
-      `
-    )
-    .join('');
+  events.forEach((event) => {
+    const item = document.createElement('li');
+    item.className = 'repo-item';
+
+    const title = document.createElement('strong');
+    title.className = 'repo-name';
+    title.textContent = event.name || 'Unnamed repository';
+    item.append(title);
+
+    const description = document.createElement('p');
+    description.textContent = event.description || 'No description provided.';
+    item.append(description);
+
+    const meta = document.createElement('p');
+    meta.className = 'repo-meta';
+    const dateText = event.starred || 'Unknown';
+    meta.textContent = 'Starred: ';
+
+    const time = document.createElement('time');
+    if (event.starred) {
+      time.dateTime = event.starred;
+    }
+    time.textContent = dateText;
+    meta.append(time);
+
+    item.append(meta);
+    container.append(item);
+  });
+}
+
+function renderError(message) {
+  container.replaceChildren();
+  renderMessage(message);
+
+  const errorItem = document.createElement('li');
+  errorItem.className = 'repo-item';
+  errorItem.textContent = message;
+  container.append(errorItem);
+}
+
+function renderMessage(message) {
+  if (statusRegion) {
+    statusRegion.textContent = message;
+  }
 }
 
 loadEvents();

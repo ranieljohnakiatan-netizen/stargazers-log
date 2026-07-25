@@ -10,7 +10,11 @@
     <main class="page">
       <h1>Stargazers log</h1>
       <p>A log of the repositories I've starred.</p>
-      <ul id="starred-repositories" class="repo-list"></ul>
+      <section aria-labelledby="starred-heading">
+        <h2 id="starred-heading" class="sr-only">Starred repositories</h2>
+        <div id="starred-status" role="status" aria-live="polite" class="sr-only"></div>
+        <ul id="starred-repositories" class="repo-list" aria-live="polite"></ul>
+      </section>
     </main>
 
     <script src="script.js" defer></script>
