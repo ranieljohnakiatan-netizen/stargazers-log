@@ -1,0 +1,22 @@
+{
+  "events": [
+    {
+      "name": "octo-org/hello-world",
+      "description": "A friendly starter project for new contributors.",
+      "language": "JavaScript",
+      "starredAt": "2026-07-20"
+    },
+    {
+      "name": "microsoft/vscode",
+      "description": "Visual Studio Code, built with web technologies.",
+      "language": "TypeScript",
+      "starredAt": "2026-07-18"
+    },
+    {
+      "name": "facebook/react",
+      "description": "The library for building user interfaces.",
+      "language": "JavaScript",
+      "starredAt": "2026-07-12"
+    }
+  ]
+}
