@@ -8,7 +8,8 @@ async function loadEvents() {
     }
 
     const data = await response.json();
-    renderEvents(data.events || []);
+    const events = Array.isArray(data) ? data : data.events || [];
+    renderEvents(events);
   } catch (error) {
     container.innerHTML = `<li class="repo-item">${error.message}</li>`;
   }
@@ -20,19 +21,17 @@ function renderEvents(events) {
     return;
   }
 
-  const markup = events
+  container.innerHTML = events
     .map(
       (event) => `
         <li class="repo-item">
           <span class="repo-name">${event.name}</span>
           <div>${event.description || 'No description provided.'}</div>
-          <div class="repo-meta">Language: ${event.language || 'Unknown'} • Starred: ${event.starredAt || 'Unknown'}</div>
+          <div class="repo-meta">Starred: ${event.starred || 'Unknown'}</div>
         </li>
       `
     )
     .join('');
-
-  container.innerHTML = markup;
 }
 
 loadEvents();
